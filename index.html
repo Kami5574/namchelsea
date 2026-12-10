@@ -74,6 +74,11 @@
     display: none !important;
     pointer-events: none !important;
   }
+  /* V44 PC POINTER LOCK: show the in-game crosshair and hide the OS cursor once locked. */
+  #pc-crosshair { opacity: 0; }
+  body.v44-locked #pc-crosshair { opacity: 1; }
+  body.v44-locked { cursor: none; }
+  body.v44-locked #pc-controls-hint { opacity: 0; }
   /* V29 Tactile press feedback for mobile action buttons */
   #android-touch-controls button:active,
   #android-touch-controls button.v29-pressed {
@@ -1055,11 +1060,24 @@ body.v29-mobile-mode #hud-subtitle-box {
     <span>·</span>
     <span><strong class="text-white">E</strong> Tương tác</span>
     <span>·</span>
+    <span><strong class="text-white">Chuột</strong> Nhìn (nhấn để khóa)</span>
+    <span>·</span>
     <span><strong class="text-white">B/P/G</strong> Dùng đồ</span>
     <span>·</span>
     <span><strong class="text-white">I</strong> Inventory</span>
     <span>·</span>
     <span><strong class="text-white">ESC</strong> Tạm dừng</span>
+  </div>
+
+  <!-- PC crosshair, only visible while the cursor is pointer-locked -->
+  <div id="pc-crosshair" class="pointer-events-none fixed left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-[15] opacity-0 transition-opacity duration-150" aria-hidden="true">
+    <div class="relative w-4 h-4">
+      <span class="absolute left-1/2 top-0 -translate-x-1/2 w-[2px] h-1.5 bg-amber-300/90 rounded"></span>
+      <span class="absolute left-1/2 bottom-0 -translate-x-1/2 w-[2px] h-1.5 bg-amber-300/90 rounded"></span>
+      <span class="absolute top-1/2 left-0 -translate-y-1/2 w-1.5 h-[2px] bg-amber-300/90 rounded"></span>
+      <span class="absolute top-1/2 right-0 -translate-y-1/2 w-1.5 h-[2px] bg-amber-300/90 rounded"></span>
+      <span class="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[3px] h-[3px] rounded-full bg-amber-400"></span>
+    </div>
   </div>
 
   <!-- V29 MOBILE LANDSCAPE CONTROL SYSTEM: LEFT = JOYSTICK ONLY | RIGHT = ALL ACTION BUTTONS (RUN, PICK UP, INTERACT, CROUCH, INVENTORY, USE ITEM, PAUSE) -->
@@ -19391,6 +19409,94 @@ window.addEventListener('load', () => {
     }
   };
   window.MobileMultiTouchManager = MobileMultiTouchManager;
+
+  // V44 PC POINTER-LOOK: the mouse look above is drag-only and its touch zone is
+  // display:none in PC mode, so on desktop the camera never moved. Lock the cursor
+  // on a left-click over the scene and drive the camera from mousemove (movementX/Y),
+  // reusing the exact sensitivity / invert / hide-spot clamping of the drag path.
+  const PCPointerLook = {
+    lock: false,
+    target: null,
+    init() {
+      this.target = document.getElementById('game-canvas-container');
+      const el = this.target;
+      if (!el || !el.requestPointerLock) return;
+
+      el.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;              // left button only
+        if (V40Runtime.isMobile()) return;        // mobile keeps drag look
+        if (!V40Runtime.canSimulate()) return;    // never lock over menu/modal/cinematic/paused
+        if (document.pointerLockElement === el) return;
+        try { el.requestPointerLock(); } catch (_) {}
+      });
+
+      document.addEventListener('pointerlockchange', () => {
+        const wasLocked = this.lock;
+        this.lock = document.pointerLockElement === el;
+        document.body.classList.toggle('v44-locked', this.lock);
+        if (this.lock) {
+          // Re-locked within the window: cancel any pending auto-pause.
+          if (this._pauseTimer) { clearTimeout(this._pauseTimer); this._pauseTimer = 0; }
+        } else if (wasLocked) {
+          // The browser consumes the ESC that releases the lock, so the page keydown
+          // never fires. Auto-open pause shortly after, matching the documented "ESC".
+          if (!this._pauseTimer) {
+            this._pauseTimer = setTimeout(() => {
+              this._pauseTimer = 0;
+              if (this.lock || !GameState.running || GameState.paused) return;
+              const modalOpen = [...document.querySelectorAll('.interactive-ui[id$="-modal"]')]
+                .some(m => m.id !== 'main-menu-modal' && !m.classList.contains('hidden') && m.getClientRects().length > 0);
+              if (modalOpen) return;
+              GameState.paused = true;
+              const pModal = document.getElementById('pause-modal');
+              if (pModal) { pModal.classList.remove('hidden'); pModal.classList.add('flex'); }
+            }, 850);
+          }
+        }
+      });
+      document.addEventListener('pointerlockerror', () => {
+        // Browser refused (iframe on Pages, called too soon after release, etc.).
+        this.lock = false;
+        document.body.classList.remove('v44-locked');
+      });
+
+      // If the game blocks simulation while locked (a modal or cinematic opened),
+      // release the cursor so the player can use the UI normally.
+      if (window.MutationObserver) {
+        new MutationObserver(() => {
+          if (this.lock && document.body.classList.contains('v40-blocked')) {
+            try { document.exitPointerLock(); } catch (_) {}
+          }
+        }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+      }
+
+      document.addEventListener('mousemove', (e) => {
+        if (!this.lock) return;
+        const pl = GameState.player;
+        if (!GameState.running || GameState.paused || GameState.inModal || !pl) return;
+        const sensSetting = SaveManager.data.mouseSensitivity || 1.0;
+        const sens = 0.0042 * sensSetting;
+        const invertXMult = SaveManager.data.invertYaw ? -1.0 : 1.0;
+        const invertYMult = SaveManager.data.invertPitch ? -1.0 : 1.0;
+        const dx = Math.max(-140, Math.min(140, e.movementX || 0));
+        const dy = Math.max(-140, Math.min(140, e.movementY || 0));
+        if (Math.abs(dx) < 0.08 && Math.abs(dy) < 0.08) return;
+        const deltaYaw = -dx * sens * invertXMult;
+        const deltaPitch = dy * sens * invertYMult;
+        if (pl.isHiding && pl.activeHideSpot) {
+          const baseYaw = pl.activeHideSpot.peepYaw;
+          pl.targetYaw = Math.max(baseYaw - 0.45, Math.min(baseYaw + 0.45, pl.targetYaw + deltaYaw * 0.5));
+          pl.targetPitch = Math.max(-0.28, Math.min(0.28, pl.targetPitch + deltaPitch * 0.5));
+        } else {
+          pl.targetYaw += deltaYaw;
+          pl.targetPitch = Math.max(-0.65, Math.min(0.70, pl.targetPitch + deltaPitch));
+        }
+        InputManager.dispatchAction('LOOK', { dx, dy, active: true });
+      }, { passive: true });
+    }
+  };
+  window.PCPointerLook = PCPointerLook;
+  PCPointerLook.init();
 
   // V24 Single Source of Truth Facade Objects (PlayerController, CameraController, MobileHUD, InventoryManager, GameManager)
   window.PlayerController = {
