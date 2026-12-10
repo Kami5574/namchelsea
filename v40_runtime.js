@@ -85,10 +85,14 @@ window.V40Runtime=(()=>{
     const pause=document.getElementById('pause-main-buttons');pause.append(button('v40-change-controls','Đổi thiết bị / Điều khiển',()=>openControls(false)),button('v40-toggle-hud','Thu gọn HUD',toggleHUD),button('v40-explore','Tuyến khám phá V40',()=>V40World.routePanel()));
     const menuBtn=button('v40-menu-controls','Đổi thiết bị / Điều khiển',()=>openControls(false));document.getElementById('btn-open-settings-menu').parentElement.append(menuBtn);
     const status=element('div','');status.id='v40-status';const quest=element('div','');quest.id='v40-quest';document.getElementById('hud-container').append(status,quest);
-    const pc=document.getElementById('pc-controls-hint');pc.textContent='WASD: Di chuyển · Chuột: Nhìn · E: Tương tác · F: Thiết bị · Shift: Chạy · ESC: Tạm dừng';
+    const pc=document.getElementById('pc-controls-hint');pc.textContent='WASD: Di chuyển · Chuột: Nhìn · E: Tương tác · F: Thiết bị · Shift: Chạy · P: Đổi góc nhìn · Q: Âm thanh · B/T/X: Dùng đồ · J: Nhật ký · ESC: Tạm dừng';
     const originalNoise=notifyNamSoundEvent;notifyNamSoundEvent=function(...args){if(!canSimulate())return false;return originalNoise.apply(this,args);};
     // Legacy action handlers also check paused/inModal; prevent keyboard actions behind any overlay.
-    window.addEventListener('keydown',e=>{if(e.code==='Tab'&&(visible('v40-share')||visible('v40-controls'))){const m=document.getElementById(visible('v40-share')?'v40-share':'v40-controls'),els=[...m.querySelectorAll('button,input,[tabindex="0"]')],i=els.indexOf(document.activeElement);e.preventDefault();els[(i+(e.shiftKey?-1:1)+els.length)%els.length].focus();return;}if((e.code==='Escape')&&visible('v40-controls')){e.stopImmediatePropagation();e.preventDefault();if(!boot)closeControls();return;}if(!canSimulate()&&e.code!=='Escape'&&!['Tab','Enter','Space'].includes(e.code)){e.stopImmediatePropagation();}},true);
+    window.addEventListener('keydown',e=>{if(e.code==='Tab'&&(visible('v40-share')||visible('v40-controls'))){const m=document.getElementById(visible('v40-share')?'v40-share':'v40-controls'),els=[...m.querySelectorAll('button,input,[tabindex="0"]')],i=els.indexOf(document.activeElement);e.preventDefault();els[(i+(e.shiftKey?-1:1)+els.length)%els.length].focus();return;}if((e.code==='Escape')&&visible('v40-controls')){e.stopImmediatePropagation();e.preventDefault();if(!boot)closeControls();return;}if(!canSimulate()&&e.code!=='Escape'&&!['Tab','Enter','Space'].includes(e.code)){
+        // V44: let main-menu shortcut keys reach the game keyboard handler.
+        if(GameState.inMainMenu&&!visible('v40-share')&&!visible('v40-controls')&&['Enter','KeyC','KeyL','KeyO','KeyQ','KeyX'].includes(e.code)){/* menu shortcut */}
+        else e.stopImmediatePropagation();
+      }},true);
     // Respect viewport and manual selection changes made through the original Settings panel too.
     document.getElementById('sel-touch-hud-mode')?.addEventListener('change',e=>applyMode(e.target.value));
     document.addEventListener('visibilitychange',()=>{resetAllTouchAndKeyInputs();holdAudio(!canSimulate());});

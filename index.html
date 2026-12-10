@@ -785,39 +785,39 @@ body.v29-mobile-mode #hud-subtitle-box {
 
           <div id="main-menu-buttons-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 sm:gap-2 interactive-ui">
             <!-- 1. CONTINUE -->
-            <button id="btn-continue-game" type="button" disabled class="v25-btn-secondary w-full py-2.5 px-3.5 rounded-xl font-extrabold text-xs uppercase flex items-center justify-between">
+            <button id="btn-continue-game" type="button" disabled class="v25-btn-secondary w-full py-2.5 px-3.5 rounded-xl font-extrabold text-xs uppercase flex items-center justify-between" title="Phím C">
               <span class="flex items-center gap-2 truncate"><span>⏯</span><span id="lbl-continue-btn" class="truncate">TIẾP TỤC (CHƯA LƯU)</span></span>
-              <span class="text-[8.5px] text-[#d4a359] font-bold shrink-0 ml-1">CONTINUE</span>
+              <span class="text-[8.5px] text-[#d4a359] font-bold shrink-0 ml-1">CONTINUE · C</span>
             </button>
 
             <!-- 2. NEW GAME -->
-            <button id="btn-start-game" type="button" class="v25-btn-primary w-full py-2.5 px-3.5 rounded-xl font-black text-xs sm:text-sm uppercase flex items-center justify-between">
+            <button id="btn-start-game" type="button" class="v25-btn-primary w-full py-2.5 px-3.5 rounded-xl font-black text-xs sm:text-sm uppercase flex items-center justify-between" title="Phím Enter">
               <span class="flex items-center gap-2 truncate"><span>▶</span><span id="lbl-newgame-btn" class="truncate">CHƠI MỚI</span></span>
-              <span class="text-[8.5px] text-amber-200 font-bold shrink-0 ml-1">NEW GAME</span>
+              <span class="text-[8.5px] text-amber-200 font-bold shrink-0 ml-1">NEW GAME · ⏎</span>
             </button>
 
             <!-- 4. ARCHIVE / LIBRARY (HỒ SƠ BẰNG CHỨNG) -->
-            <button id="btn-open-archive-menu" type="button" class="v25-btn-secondary w-full py-2 px-3.5 rounded-xl font-bold text-xs uppercase flex items-center justify-between">
+            <button id="btn-open-archive-menu" type="button" class="v25-btn-secondary w-full py-2 px-3.5 rounded-xl font-bold text-xs uppercase flex items-center justify-between" title="Phím L">
               <span class="flex items-center gap-2 truncate"><span>🗂️</span><span id="lbl-library-btn" class="truncate">THƯ VIỆN / HỒ SƠ</span></span>
-              <span class="text-[8.5px] text-[#d4a359]/80 font-semibold shrink-0 ml-1">ARCHIVE</span>
+              <span class="text-[8.5px] text-[#d4a359]/80 font-semibold shrink-0 ml-1">ARCHIVE · L</span>
             </button>
 
             <!-- 5. SETTINGS -->
-            <button id="btn-open-settings-menu" type="button" class="v25-btn-secondary w-full py-2 px-3.5 rounded-xl font-bold text-xs uppercase flex items-center justify-between">
+            <button id="btn-open-settings-menu" type="button" class="v25-btn-secondary w-full py-2 px-3.5 rounded-xl font-bold text-xs uppercase flex items-center justify-between" title="Phím O">
               <span class="flex items-center gap-2 truncate"><span>⚙️</span><span id="lbl-settings-btn" class="truncate">CÀI ĐẶT</span></span>
-              <span class="text-[8.5px] text-slate-400 font-semibold shrink-0 ml-1">SETTINGS</span>
+              <span class="text-[8.5px] text-slate-400 font-semibold shrink-0 ml-1">SETTINGS · O</span>
             </button>
 
             <!-- 6. OFFICIAL CREDITS -->
-            <button id="btn-open-credits-menu" type="button" class="v25-btn-secondary w-full py-2 px-3.5 rounded-xl font-bold text-xs uppercase flex items-center justify-between">
+            <button id="btn-open-credits-menu" type="button" class="v25-btn-secondary w-full py-2 px-3.5 rounded-xl font-bold text-xs uppercase flex items-center justify-between" title="Phím Q">
               <span class="flex items-center gap-2 truncate"><span>🏅</span><span id="lbl-credits-btn" class="truncate">TÍN DỤNG</span></span>
-              <span class="text-[8.5px] text-[#d4a359] font-semibold shrink-0 ml-1">CREDITS</span>
+              <span class="text-[8.5px] text-[#d4a359] font-semibold shrink-0 ml-1">CREDITS · Q</span>
             </button>
 
             <!-- 7. PLATFORM-AWARE WEBGL STANDBY / EXIT -->
-            <button id="btn-exit-game" type="button" class="v25-btn-secondary sm:col-span-2 w-full py-2 px-3.5 rounded-xl font-bold text-xs uppercase flex items-center justify-between">
+            <button id="btn-exit-game" type="button" class="v25-btn-secondary sm:col-span-2 w-full py-2 px-3.5 rounded-xl font-bold text-xs uppercase flex items-center justify-between" title="Phím X">
               <span class="flex items-center gap-2 truncate"><span>🌙</span><span id="lbl-exit-btn" class="truncate">TẠM NGHỈ / LƯU TRẠNG THÁI (WEBGL STANDBY)</span></span>
-              <span class="text-[8.5px] text-slate-400 font-semibold shrink-0 ml-1">STANDBY</span>
+              <span class="text-[8.5px] text-slate-400 font-semibold shrink-0 ml-1">STANDBY · X</span>
             </button>
           </div>
 
@@ -917,7 +917,7 @@ body.v29-mobile-mode #hud-subtitle-box {
           </div>
           <div class="flex items-center gap-1 shrink-0">
             <span id="hud-time-badge" class="text-[8.5px] px-1.5 py-0.5 rounded bg-zinc-900 text-slate-300 border border-slate-700/60">17:15</span>
-            <button id="btn-toggle-quest-card" type="button" class="pointer-events-auto px-1.5 py-0.5 rounded bg-zinc-900 hover:bg-zinc-800 text-[#d4a359] text-[8.5px] font-bold border border-[#d4a359]/40" title="Thu gọn / Mở rộng Mục tiêu">▼</button>
+            <button id="btn-toggle-quest-card" type="button" class="pointer-events-auto px-1.5 py-0.5 rounded bg-zinc-900 hover:bg-zinc-800 text-[#d4a359] text-[8.5px] font-bold border border-[#d4a359]/40" title="Thu gọn / Mở rộng Mục tiêu [Phím R]">▼</button>
           </div>
         </div>
         <p id="hud-mission-desc" class="text-[9.5px] md:text-[10.5px] text-slate-200 leading-snug line-clamp-2">
@@ -955,13 +955,13 @@ body.v29-mobile-mode #hud-subtitle-box {
         <button id="btn-minimap-size" type="button" title="Thu nhỏ / Mở rộng Minimap [Phím N]" class="v24-circle-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-slate-200 text-[10px] font-bold">
           🔍
         </button>
-        <button id="btn-hud-camera" type="button" title="Đổi góc nhìn (1st / 3rd)" class="v24-circle-btn px-2.5 h-8 sm:h-9 rounded-full flex items-center justify-center text-slate-200 text-[10px] font-extrabold">
+        <button id="btn-hud-camera" type="button" title="Đổi góc nhìn 1st / 3rd [Phím P]" class="v24-circle-btn px-2.5 h-8 sm:h-9 rounded-full flex items-center justify-center text-slate-200 text-[10px] font-extrabold">
           🎥 3rd
         </button>
-        <button id="btn-hud-mute" type="button" title="Bật/Tắt âm thanh" class="v24-circle-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-slate-200 text-xs">
+        <button id="btn-hud-mute" type="button" title="Bật/Tắt âm thanh [Phím Q]" class="v24-circle-btn w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-slate-200 text-xs">
           🔊
         </button>
-        <button id="btn-v24-quick-settings" type="button" title="Cài đặt nhanh" class="v24-circle-btn w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center text-slate-100 text-sm">
+        <button id="btn-v24-quick-settings" type="button" title="Cài đặt nhanh [Phím O]" class="v24-circle-btn w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center text-slate-100 text-sm">
           ⚙️
         </button>
         <button id="btn-hud-pause" type="button" title="Tạm dừng (Phím ESC)" class="v24-circle-btn w-10 h-10 sm:w-11 sm:h-11 flex items-center justify-center text-white border-red-400/80">
@@ -1062,9 +1062,11 @@ body.v29-mobile-mode #hud-subtitle-box {
     <span>·</span>
     <span><strong class="text-white">Chuột</strong> Nhìn (nhấn để khóa)</span>
     <span>·</span>
-    <span><strong class="text-white">B/P/G</strong> Dùng đồ</span>
+    <span><strong class="text-white">B/T/X</strong> Dùng đồ</span>
     <span>·</span>
     <span><strong class="text-white">I</strong> Inventory</span>
+    <span>·</span>
+    <span><strong class="text-white">P</strong> Đổi góc nhìn</span>
     <span>·</span>
     <span><strong class="text-white">ESC</strong> Tạm dừng</span>
   </div>
@@ -1120,15 +1122,15 @@ body.v29-mobile-mode #hud-subtitle-box {
 
       <!-- Hàng giữa: Quick Item Slots + RUN (chuyển hẳn sang bên phải) + PICK UP (nhặt đồ riêng biệt) -->
       <div class="flex items-center gap-2.5 pointer-events-none">
-        <button id="btn-hud-banana-trap" type="button" class="v24-circle-btn sh-state-disabled hidden w-11 h-11 sm:w-12 sm:h-12 flex flex-col items-center justify-center text-[#f4f1ea] relative" style="pointer-events: auto; touch-action: none;" title="Vỏ Chuối">
+        <button id="btn-hud-banana-trap" type="button" class="v24-circle-btn sh-state-disabled hidden w-11 h-11 sm:w-12 sm:h-12 flex flex-col items-center justify-center text-[#f4f1ea] relative" style="pointer-events: auto; touch-action: none;" title="Vỏ Chuối [Phím B]">
           <svg viewBox="0 0 24 24" fill="none" stroke="#facc15" stroke-width="2" class="w-5 h-5 pointer-events-none"><path d="M4 17c4 2 12-1 15-10 1 6-2 13-11 13-2 0-3-1-4-3z"/></svg>
           <span id="lbl-banana-cnt" class="v24-badge-count">0</span>
         </button>
-        <button id="btn-hud-dang-pa" type="button" class="v24-circle-btn sh-state-disabled hidden w-11 h-11 sm:w-12 sm:h-12 flex flex-col items-center justify-center text-[#f4f1ea] relative" style="pointer-events: auto; touch-action: none;" title="Loa">
+        <button id="btn-hud-dang-pa" type="button" class="v24-circle-btn sh-state-disabled hidden w-11 h-11 sm:w-12 sm:h-12 flex flex-col items-center justify-center text-[#f4f1ea] relative" style="pointer-events: auto; touch-action: none;" title="Loa [Phím T]">
           <svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" class="w-5 h-5 pointer-events-none"><path d="M3 11v2h4l5 4V7l-5 4H3z"/><path d="M16 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/></svg>
           <span id="lbl-dang-pa-cnt" class="v24-badge-count">0</span>
         </button>
-        <button id="btn-hud-wet-trap" type="button" class="v24-circle-btn sh-state-disabled hidden w-11 h-11 sm:w-12 sm:h-12 flex flex-col items-center justify-center text-[#f4f1ea] relative" style="pointer-events: auto; touch-action: none;" title="Nước lau sàn (1 lần)">
+        <button id="btn-hud-wet-trap" type="button" class="v24-circle-btn sh-state-disabled hidden w-11 h-11 sm:w-12 sm:h-12 flex flex-col items-center justify-center text-[#f4f1ea] relative" style="pointer-events: auto; touch-action: none;" title="Nước lau sàn (1 lần) [Phím X]">
           <svg viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" class="w-5 h-5 pointer-events-none"><path d="M12 3s6 7 6 11a6 6 0 1 1-12 0c0-4 6-11 6-11z"/></svg>
           <span id="lbl-wet-trap-cnt" class="v24-badge-count">0</span>
         </button>
@@ -18584,6 +18586,14 @@ const HUDLifecycleWatchdog = {
 };
 window.HUDLifecycleWatchdog = HUDLifecycleWatchdog;
 
+// V44: shared camera / POV toggle used by the HUD button (#btn-hud-camera) and the P key.
+function toggleGameCameraMode() {
+  GameState.cameraMode = GameState.cameraMode === '3rd' ? '1st' : '3rd';
+  const b = document.getElementById('btn-hud-camera');
+  if (b) b.textContent = '🎥 ' + GameState.cameraMode;
+}
+window.toggleGameCameraMode = toggleGameCameraMode;
+
 function enterGameplayView() {
   GameState.inMainMenu = false;
   GameState.running = true;
@@ -18845,10 +18855,7 @@ window.addEventListener('load', () => {
     }
   });
 
-  document.getElementById('btn-hud-camera').addEventListener('click', () => {
-    GameState.cameraMode = GameState.cameraMode === '3rd' ? '1st' : '3rd';
-    document.getElementById('btn-hud-camera').textContent = '🎥 ' + GameState.cameraMode;
-  });
+  document.getElementById('btn-hud-camera').addEventListener('click', toggleGameCameraMode);
   document.getElementById('btn-hud-mute').addEventListener('click', () => {
     SoundEngine.init();
     SoundEngine.muted = !SoundEngine.muted;
@@ -19790,7 +19797,27 @@ window.addEventListener('load', () => {
 
   window.addEventListener('keydown', (e) => {
     InputState.keys[e.code] = true;
-    if (!GameState.running) return;
+    if (!GameState.running) {
+      // V44: main-menu quick keys — replicate the hub buttons from the keyboard.
+      if (GameState.inMainMenu && !GameState.inModal) {
+        const hubModalOpen = ['newgame-confirm-modal','exit-modal','credits-modal','canon-modal','settings-modal','journal-modal']
+          .some(id => { const m = document.getElementById(id); return m && !m.classList.contains('hidden') && m.getClientRects().length > 0; });
+        if (!hubModalOpen) {
+          // Skip if a hub button already has focus: the browser fires its own click on Enter/Space.
+          const ae = document.activeElement;
+          const focusIsHubButton = ae && ae.tagName === 'BUTTON' && document.getElementById('main-menu-buttons-grid')?.contains(ae);
+          if (!focusIsHubButton) {
+            if (e.code === 'Enter') { const b = document.getElementById('btn-start-game'); if (b && !b.disabled) b.click(); }
+            else if (e.code === 'KeyC') { const b = document.getElementById('btn-continue-game'); if (b && !b.disabled) b.click(); }
+            else if (e.code === 'KeyL') { const b = document.getElementById('btn-open-archive-menu'); if (b) b.click(); }
+            else if (e.code === 'KeyO') { const b = document.getElementById('btn-open-settings-menu'); if (b) b.click(); }
+            else if (e.code === 'KeyQ') { const b = document.getElementById('btn-open-credits-menu'); if (b) b.click(); }
+            else if (e.code === 'KeyX') { const b = document.getElementById('btn-exit-game'); if (b) b.click(); }
+          }
+        }
+      }
+      return;
+    }
     if (e.code === 'KeyE') triggerInteract();
     else if (e.code === 'KeyG') {
       if (window.V34Upgrade && window.V34Upgrade.state.extraItems.DECOY_CAN > 0) window.V34Upgrade.useV34ExtraItem('DECOY_CAN');
@@ -19801,7 +19828,23 @@ window.addEventListener('load', () => {
       else triggerInteract();
     }
     else if (e.code === 'KeyB' && typeof TrapAndItemSystem !== 'undefined') TrapAndItemSystem.deployBananaPeel();
-    else if (e.code === 'KeyP' && typeof TrapAndItemSystem !== 'undefined') TrapAndItemSystem.triggerDangPABroadcast();
+    else if (e.code === 'KeyT' && typeof TrapAndItemSystem !== 'undefined') { TrapAndItemSystem.selectedItemType = 'PA_SPEAKER'; TrapAndItemSystem.triggerDangPABroadcast(); }
+    else if (e.code === 'KeyX' && typeof TrapAndItemSystem !== 'undefined') { TrapAndItemSystem.selectedItemType = 'WATER_SPILL'; TrapAndItemSystem.deployWetFloorTrap(); }
+    else if (e.code === 'KeyP') toggleGameCameraMode();
+    else if (e.code === 'KeyQ') {
+      const mBtn = document.getElementById('btn-hud-mute');
+      if (mBtn) mBtn.click();
+    }
+    else if (e.code === 'KeyO') {
+      if (window.resetAllTouchAndKeyInputs) window.resetAllTouchAndKeyInputs();
+      GameState.paused = true;
+      const sModal = document.getElementById('settings-modal');
+      if (sModal) { sModal.classList.remove('hidden'); sModal.classList.add('flex'); }
+    }
+    else if (e.code === 'KeyR') {
+      const qBtn = document.getElementById('btn-toggle-quest-card');
+      if (qBtn) qBtn.click();
+    }
     else if (e.code === 'KeyC') toggleCrouchState();
     else if (e.code === 'KeyH') toggleHide(null);
     else if (e.code === 'KeyM') ViewportOrientationManager.toggleMinimapVisibility();
