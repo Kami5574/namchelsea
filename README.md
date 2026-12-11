@@ -2,6 +2,8 @@
 
 V44 cập nhật thông báo chia sẻ và Credits, tinh gọn menu, sửa va chạm hồ lớn và tìm đường của Nam. Khuôn viên 250×250 nối lõi trường, bốn khu khám phá và tám phòng thực hành. Three.js, font, tài nguyên và dữ liệu authoring nằm trong ZIP. Bản web chạy trực tiếp qua HTTP.
 
+## NOTE: Chính chủ của program này là của SteveeProjects. Mình chỉ thêm một chút tweaks cho PC để người chơi có thể dễ dàng sử dụng hơn thay vì dùng các nút arrows truyền thống
+
 ## Chạy thử
 
 Giải nén **toàn bộ ZIP**, mở terminal trong thư mục chứa `index.html`:
